@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin</title>
+</head>
+
+<body>
+
+<h2>Liste des utilisateurs</h2>
+
+<table border="1">
+<thead>
+<tr>
+<th>Nom</th>
+<th>Prénom</th>
+<th>Téléphone</th>
+</tr>
+</thead>
+
+<tbody id="table"></tbody>
+
+</table>
+
+<script>
+
+fetch("/admin-data")
+.then(res => res.json())
+.then(data => {
+
+let table = document.getElementById("table")
+
+data.forEach(user => {
+
+table.innerHTML += `
+<tr>
+<td>${user.nom}</td>
+<td>${user.prenom}</td>
+<td>${user.telephone}</td>
+</tr>
+`
+
+})
+
+})
+
+</script>
+
+</body>
+</html>
